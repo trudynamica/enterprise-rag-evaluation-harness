@@ -1,0 +1,32 @@
+{
+  "suite": "synthetic-financial-reporting-rag",
+  "release_thresholds": {
+    "minimum_recall_at_k": 0.8,
+    "minimum_citation_validity": 1.0,
+    "minimum_grounded_claim_coverage": 1.0,
+    "maximum_average_latency_ms": 1200
+  },
+  "cases": [
+    {
+      "id": "reconciliation-window",
+      "query": "When must reconciliation exceptions be resolved?",
+      "relevant_document_ids": ["policy-17", "control-4"],
+      "retrieved_document_ids": ["policy-17", "control-4", "glossary-2"],
+      "response_claims": [
+        {"text": "Exceptions require same-day triage.", "citations": ["policy-17"]},
+        {"text": "Material exceptions require controller review.", "citations": ["control-4"]}
+      ],
+      "latency_ms": 640
+    },
+    {
+      "id": "source-precedence",
+      "query": "Which source wins when the reporting extracts disagree?",
+      "relevant_document_ids": ["source-map-9"],
+      "retrieved_document_ids": ["source-map-9", "runbook-3"],
+      "response_claims": [
+        {"text": "The validated ledger extract is authoritative.", "citations": ["source-map-9"]}
+      ],
+      "latency_ms": 720
+    }
+  ]
+}
